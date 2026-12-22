@@ -1,0 +1,23 @@
+seed: 42
+
+data:
+  path: data/raw.csv
+  target: churned
+  task: binary            # binary | regression
+  positive_label: 1       # binary only
+  drop_columns: [customer_id]   # IDs and everything unknown at prediction time
+  group_column: null      # required for strategy: group
+  time_column: null       # required for strategy: time
+
+split:
+  strategy: random        # random | group | time
+  test_size: 0.2
+  cv_folds: 5
+
+model:
+  candidates: [linear, hist_gradient_boosting]
+  metric: roc_auc         # binary: roc_auc, average_precision, brier | regression: mae, rmse, r2
+
+evaluation:
+  n_resamples: 1000
+  confidence: 0.95

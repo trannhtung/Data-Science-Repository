@@ -1,0 +1,26 @@
+seed: 42
+
+data:
+  path: data/raw.csv
+  unit_column: user_id
+  variant_column: variant
+  control: control
+  treatment: treatment
+  expected_treatment_share: 0.5
+
+alpha: 0.05
+power: 0.8
+srm_alpha: 0.001          # sample ratio mismatch check
+
+# Exactly one primary metric decides. min_effect is the smallest relevant absolute effect.
+primary:
+  name: revenue
+  higher_is_better: true
+  min_effect: 2.0
+  covariate: revenue_before   # measured before the experiment, reduces variance (CUPED)
+
+# Secondary metrics are Holm-corrected and explain, but do not decide.
+secondary:
+  - name: converted
+    higher_is_better: true
+    min_effect: 0.02

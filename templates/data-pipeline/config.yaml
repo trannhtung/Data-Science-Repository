@@ -1,0 +1,5 @@
+seed: 42
+incoming_dir: data/incoming     # raw CSV files, never modified
+output_dir: data/published      # result tables for consumers
+max_reject_share: 0.05          # stop before publishing if more rows are invalid
+currencies: [EUR, USD]

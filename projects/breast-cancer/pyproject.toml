@@ -1,0 +1,17 @@
+[project]
+name = "breast-cancer"
+version = "0.1.0"
+description = "Binary classification and regression on tabular data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["ds-core", "joblib>=1.4", "numpy>=2.0", "pandas>=2.2", "scikit-learn>=1.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/breast_cancer"]
+
+[tool.uv.sources]
+ds-core = { workspace = true }
