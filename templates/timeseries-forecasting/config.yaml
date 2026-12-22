@@ -1,0 +1,14 @@
+seed: 42
+
+data:
+  path: data/raw.csv
+  date_column: date
+  target: demand
+  frequency: MS           # pandas alias: D, W-SUN, MS, ...
+
+forecast:
+  horizon: 6              # number of future periods
+  season_length: 12       # periods per season
+  selection_folds: 8      # backtest folds used to choose the model
+  test_folds: 6           # later folds, used only for the final evaluation
+  coverage: 0.8           # nominal coverage of the prediction intervals
